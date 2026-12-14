@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14110f">
+  <meta name="description" content="Sada — stream Arabic and international music, make playlists, like songs.">
+  <title>Sada — Music</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar (desktop) -->
+    <aside class="side">
+      <a class="logo" href="#home"><img src="icon.svg" alt="" width="34" height="34"><span>Sada</span></a>
+      <nav class="side-nav" id="sideNav"></nav>
+      <div class="side-lists">
+        <div class="side-head">
+          <span data-t="playlists">Playlists</span>
+          <button class="icon-btn" id="sideNewPl" aria-label="New playlist"></button>
+        </div>
+        <div id="sidePlaylists"></div>
+      </div>
+      <button class="lang-btn" id="langBtn">العربية</button>
+    </aside>
+
+    <!-- Main view -->
+    <main class="main" id="main" tabindex="-1"></main>
+  </div>
+
+  <!-- Player bar -->
+  <footer class="player" id="player" hidden>
+    <div class="p-track" id="pTrack" role="button" tabindex="0">
+      <img id="pArt" alt="">
+      <div class="p-meta">
+        <b id="pTitle"></b>
+        <span id="pArtist"></span>
+      </div>
+      <button class="icon-btn like" id="pLike" aria-label="Like"></button>
+    </div>
+    <div class="p-center">
+      <div class="p-controls">
+        <button class="icon-btn small" id="pShuffle" aria-label="Shuffle"></button>
+        <button class="icon-btn" id="pPrev" aria-label="Previous"></button>
+        <button class="play-btn" id="pPlay" aria-label="Play"></button>
+        <button class="icon-btn" id="pNext" aria-label="Next"></button>
+        <button class="icon-btn small" id="pRepeat" aria-label="Repeat"></button>
+      </div>
+      <div class="p-seek">
+        <span id="pCur">0:00</span>
+        <input type="range" id="pSeek" min="0" max="1000" value="0" aria-label="Seek">
+        <span id="pDur">0:00</span>
+      </div>
+    </div>
+    <div class="p-right">
+      <span class="badge" id="pBadge"></span>
+      <input type="range" id="pVol" min="0" max="100" value="90" aria-label="Volume">
+    </div>
+    <div class="p-mini-bar"><i id="pMini"></i></div>
+  </footer>
+
+  <!-- YouTube player (YouTube's rules say it must stay visible, at least 200x200) -->
+  <div class="yt-box" id="ytBox" hidden>
+    <div id="ytFrame"></div>
+    <button class="icon-btn yt-expand" id="ytExpand" aria-label="Expand video"></button>
+  </div>
+
+  <!-- Bottom tabs (mobile) -->
+  <nav class="tabs" id="tabs"></nav>
+
+  <!-- Full-screen now playing (mobile) -->
+  <section class="sheet" id="sheet" hidden aria-label="Now playing">
+    <button class="icon-btn sheet-close" id="sheetClose" aria-label="Close"></button>
+    <img class="sheet-art" id="sArt" alt="">
+    <div class="sheet-meta">
+      <div><h2 id="sTitle"></h2><p id="sArtist"></p></div>
+      <button class="icon-btn like big" id="sLike" aria-label="Like"></button>
+    </div>
+    <div class="p-seek">
+      <span id="sCur">0:00</span>
+      <input type="range" id="sSeek" min="0" max="1000" value="0" aria-label="Seek">
+      <span id="sDur">0:00</span>
+    </div>
+    <div class="p-controls big">
+      <button class="icon-btn" id="sShuffle" aria-label="Shuffle"></button>
+      <button class="icon-btn big" id="sPrev" aria-label="Previous"></button>
+      <button class="play-btn big" id="sPlay" aria-label="Play"></button>
+      <button class="icon-btn big" id="sNext" aria-label="Next"></button>
+      <button class="icon-btn" id="sRepeat" aria-label="Repeat"></button>
+    </div>
+    <div class="sheet-foot">
+      <span class="badge" id="sBadge"></span>
+      <button class="text-btn" id="sAdd" data-t="addToPlaylist">Add to playlist</button>
+      <a class="text-btn" id="sLink" target="_blank" rel="noopener"></a>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" id="modalBox"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="audio" preload="auto"></audio>
+
+  <!-- Sign-up / log-in screen -->
+  <section class="gate" id="gate" aria-label="Account"></section>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
